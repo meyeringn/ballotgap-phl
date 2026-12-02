@@ -1,2 +1,18 @@
 node_modules/
 shots/
+
+# Added for best-practice hygiene
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+CLAUDE.local.md
+.claude/settings.local.json
+shots-live/
+test-results/
