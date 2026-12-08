@@ -1,5 +1,7 @@
 # BallotGap PHL 5.5
 
+[![Share card for BallotGap PHL, reading: Where do I vote? Can I access it? How do I get there?](og-image.png)](https://meyeringn.github.io/ballotgap-phl/)
+
 **Where do I vote? Can I access it? How do I get there?**
 
 BallotGap PHL is an independent, nonpartisan civic technology application for Philadelphia voters and election administrators. It translates published polling-place accessibility classifications into plain language and helps identify areas for further investigation. It is not an official election service.
