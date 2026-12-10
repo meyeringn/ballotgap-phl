@@ -10,6 +10,7 @@ BallotGap PHL aims to meet the **Web Content Accessibility Guidelines (WCAG) 2.2
 
 ## How it's tested
 
+- **Automated, on every change:** before a change goes live, axe-core checks each page against WCAG 2.2 A and AA rules at phone (375px) and desktop (1280px) widths. Any failure is flagged on the pull request. [See the latest results](https://github.com/meyeringn/ballotgap-phl/actions/workflows/accessibility.yml).
 - **Automated, every week:** each live tool is scanned with axe-core against WCAG 2.1 A and AA rules. [See the latest results](https://github.com/meyeringn/meyeringn.github.io/actions/workflows/accessibility-check.yml).
 - **Reduced motion:** the tool respects your device's "reduce motion" setting.
 - **Languages and reading supports:** English and Spanish.
@@ -36,7 +37,7 @@ The first automated scan found issues that are now fixed: labels for four page r
 
 | Issue | Who it affects | Workaround | Status |
 | --- | --- | --- | --- |
-| The map uses Leaflet; map markers and the map attribution link were built by third parties and may not be fully keyboard or screen reader friendly. | Keyboard and screen reader users | The "Map & places" list shows every polling place with the same details, no map needed. | Watching |
+| The map uses Leaflet; map markers and the map attribution link were built by third parties and may not be fully keyboard or screen reader friendly. Where polling places sit close together, their 24px markers can overlap, so they fall short of the WCAG 2.2 target spacing (2.5.8). | Keyboard and screen reader users | The "Map & places" list shows every polling place with the same details, no map needed. | Watching |
 | Address search depends on OpenStreetMap Nominatim, which can return no match or an ambiguous match. | Everyone | Use the official Philadelphia Atlas voter lookup linked under the search box. | By design: no guesses are shown |
 
 ## Report a barrier
