@@ -32,13 +32,19 @@ try {
 } catch {
   // No pages.json: check the home page only.
 }
-// Each page is either "/path" or { "path": "/path", "exclude": ["selector"], "why": "reason" }.
-// Excluding a selector is for third-party markup this repo can't change (map tiles,
-// embeds). Every exclusion needs a reason, and it shows in the report.
+// Each page is either "/path" or an object:
+//   { "path": "/path",
+//     "exclude": ["selector"], "why": "reason",
+//     "allow": [{ "rule": "axe-rule-id", "selector": "css selector", "why": "reason" }] }
+// "exclude" skips third-party markup this repo can't change (map tiles, embeds).
+// "allow" accepts one axe rule on matching elements only, for a documented WCAG
+// exception (for example 2.5.8's "equivalent control" exception). Every exclusion
+// and allowance needs a reason, and each one is printed in the report.
 const pages = config.pages.map((p) => (typeof p === 'string' ? { path: p } : p));
 for (const p of pages) {
-  if (p.exclude?.length && !p.why) {
-    console.error(`pages.json: "${p.path}" excludes ${p.exclude.join(', ')} without a "why".`);
+  const bad = (p.exclude?.length && !p.why) || (p.allow || []).some((a) => !a.rule || !a.selector || !a.why);
+  if (bad) {
+    console.error(`pages.json: "${p.path}" has an exclude or allow entry without a rule, selector or "why".`);
     process.exit(2);
   }
 }
@@ -82,7 +88,22 @@ for (const page of pages) {
       await tab.waitForTimeout(1500);
       let axe = new AxeBuilder({ page: tab }).withTags(TAGS);
       for (const sel of page.exclude || []) axe = axe.exclude(sel);
-      const { violations } = await axe.analyze();
+      let { violations } = await axe.analyze();
+      const notes = [];
+      for (const a of page.allow || []) {
+        let accepted = 0;
+        for (const v of violations.filter((x) => x.id === a.rule)) {
+          const keep = [];
+          for (const node of v.nodes) {
+            const sel = node.target[node.target.length - 1];
+            const matches = await tab.evaluate(([s, m]) => !!document.querySelector(s)?.matches(m), [sel, a.selector]).catch(() => false);
+            if (matches) accepted += 1; else keep.push(node);
+          }
+          v.nodes = keep;
+        }
+        violations = violations.filter((v) => v.nodes.length);
+        if (accepted) notes.push(`  (accepted ${accepted} ${a.rule} on ${a.selector}: ${a.why})`);
+      }
       const count = violations.reduce((n, v) => n + v.nodes.length, 0);
       total += count;
       rows.push({ label, count, violations });
@@ -96,6 +117,7 @@ for (const page of pages) {
         }
       }
       if (page.exclude?.length) console.log(`  (excluded ${page.exclude.join(', ')}: ${page.why})`);
+      notes.forEach((n) => console.log(n));
     } catch (err) {
       total += 1;
       rows.push({ label, count: 1, violations: [], error: err.message });

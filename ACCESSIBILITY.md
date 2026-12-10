@@ -37,7 +37,7 @@ The first automated scan found issues that are now fixed: labels for four page r
 
 | Issue | Who it affects | Workaround | Status |
 | --- | --- | --- | --- |
-| The map uses Leaflet; map markers and the map attribution link were built by third parties and may not be fully keyboard or screen reader friendly. | Keyboard and screen reader users | The "Map & places" list shows every polling place with the same details, no map needed. | Watching |
+| The map uses Leaflet; map markers and the map attribution link were built by third parties and may not be fully keyboard or screen reader friendly. Where polling places sit close together, their 24px markers can overlap, so they fall short of the WCAG 2.2 target spacing (2.5.8). | Keyboard and screen reader users | The "Map & places" list shows every polling place with the same details, no map needed. | Watching |
 | Address search depends on OpenStreetMap Nominatim, which can return no match or an ambiguous match. | Everyone | Use the official Philadelphia Atlas voter lookup linked under the search box. | By design: no guesses are shown |
 
 ## Report a barrier

@@ -1,3 +1,14 @@
 {
-  "pages": ["/"]
+  "pages": [
+    {
+      "path": "/",
+      "allow": [
+        {
+          "rule": "target-size",
+          "selector": ".leaflet-marker-icon",
+          "why": "Map markers are 24px but can overlap where polling places sit close together. WCAG 2.5.8's equivalent-control exception applies: the Map & places list offers every polling place with the same details, and each list entry meets the target size."
+        }
+      ]
+    }
+  ]
 }
