@@ -1,5 +1,7 @@
 # BallotGap PHL 5.6
 
+[![Tests](https://github.com/meyeringn/ballotgap-phl/actions/workflows/ci.yml/badge.svg)](https://github.com/meyeringn/ballotgap-phl/actions/workflows/ci.yml) [![Accessibility check](https://github.com/meyeringn/ballotgap-phl/actions/workflows/accessibility.yml/badge.svg)](https://github.com/meyeringn/ballotgap-phl/actions/workflows/accessibility.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/meyeringn/ballotgap-phl/badge)](https://scorecard.dev/viewer/?uri=github.com/meyeringn/ballotgap-phl) [![License](https://img.shields.io/github/license/meyeringn/ballotgap-phl)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/meyeringn/ballotgap-phl?label=release)](https://github.com/meyeringn/ballotgap-phl/releases/latest)
+
 [![Share card for BallotGap PHL, reading: Where do I vote? Can I access it? How do I get there?](og-image.png)](https://meyeringn.github.io/ballotgap-phl/)
 
 **Where do I vote? Can I access it? How do I get there?**
