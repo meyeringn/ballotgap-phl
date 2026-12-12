@@ -118,3 +118,28 @@ test('parseHash: only place ids and language, nothing else', () => {
   assert.deepEqual(core.parseHash('#p=1234+Market+St'), { place: null, lang: null });
   assert.deepEqual(core.parseHash('#lang=fr'), { place: null, lang: null });
 });
+
+test('inRings: inside, outside, and inside a hole', () => {
+  const square = [[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]];
+  const hole = [[4, 4], [6, 4], [6, 6], [4, 6], [4, 4]];
+  assert.equal(core.inRings(2, 2, [square]), true);
+  assert.equal(core.inRings(12, 2, [square]), false);
+  assert.equal(core.inRings(5, 5, [square, hole]), false, 'hole is outside');
+  assert.equal(core.inRings(5, 5, null), false);
+});
+
+test('councilByDivision: places division centroids in districts, null when outside', () => {
+  const box = (x0, x1) => ({ rings: [[[x0, 0], [x1, 0], [x1, 10], [x0, 10], [x0, 0]]] });
+  const districts = [{ attributes: { DISTRICT: '1' }, geometry: box(0, 10) }, { attributes: { DISTRICT: '2' }, geometry: box(10, 20) }];
+  const divisions = [
+    { attributes: { division_num: '0501' }, centroid: { x: 5, y: 5 } },
+    { attributes: { division_num: '1312' }, centroid: { x: 15, y: 5 } },
+    { attributes: { division_num: '6601' }, centroid: { x: 50, y: 5 } },
+    { attributes: { division_num: '9' }, centroid: { x: 5, y: 5 } },
+  ];
+  const m = core.councilByDivision(divisions, districts);
+  assert.equal(m.get('5-1'), 1);
+  assert.equal(m.get('13-12'), 2);
+  assert.equal(m.get('66-1'), null);
+  assert.equal(m.size, 3, 'malformed division id skipped');
+});

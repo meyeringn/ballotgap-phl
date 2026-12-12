@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
-import { cartoRows, nominatim, division, leafletStub } from './fixtures.mjs';
+import { cartoRows, nominatim, division, leafletStub, councilDistricts, divisionCentroids } from './fixtures.mjs';
 
 const require = (await import('node:module')).createRequire(import.meta.url);
 let chromium;
@@ -40,7 +40,9 @@ async function openPage({ width = 1280, height = 900, rows = cartoRows(), ready 
     if (url.startsWith(base)) return route.continue();
     if (url.includes('phl.carto.com')) return route.fulfill({ json: { rows } });
     if (url.includes('nominatim.openstreetmap.org')) return route.fulfill({ json: nominatim });
+    if (url.includes('Political_Divisions') && url.includes('returnCentroid=true')) return route.fulfill({ json: divisionCentroids() });
     if (url.includes('Political_Divisions')) return route.fulfill({ json: division });
+    if (url.includes('Council_Lookup24')) return route.fulfill({ json: councilDistricts() });
     return route.abort();
   });
   await page.goto(base + PAGE);
@@ -92,6 +94,13 @@ await check('ward comparison table and CSV download', async () => {
   assert.equal(await page.locator('#areaRows tr').count(), 66);
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#csvBtn')]);
   assert.equal(dl.suggestedFilename(), 'ballotgap-ward.csv');
+});
+await check('Council district comparison loads from district polygons + division centroids', async () => {
+  await page.selectOption('#areaType', 'council');
+  await page.waitForFunction(() => /Council GIS coverage/.test(document.getElementById('areaStatus').textContent));
+  assert.match(await page.textContent('#areaStatus'), /1320\/1320/);
+  assert.equal(await page.locator('#areaRows tr').count(), 10);
+  await page.selectOption('#areaType', 'ward');
 });
 await check('Spanish toggle translates the page and sets lang', async () => {
   await page.click('#langBtn');
