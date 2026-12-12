@@ -624,34 +624,19 @@
   async function loadCouncil() {
     if (state.councilReady || state.councilLoading) return;
     state.councilLoading = true;
-    $('areaStatus').textContent = say('Loading official Council GIS intersections…', 'Cargando intersecciones GIS oficiales…');
+    $('areaStatus').textContent = say('Loading official Council district boundaries…', 'Cargando los límites oficiales de los distritos del Concejo…');
     try {
-      const all = [];
-      let start = 0;
-      for (let page = 0; page < 20; page++) {
-        const q = new URLSearchParams({ where: '1=1', outFields: 'OBJECTID,DISTRICT,Division_Num,Short_Div_Num', returnGeometry: 'false', f: 'json', resultRecordCount: '1000', resultOffset: String(start), orderByFields: 'OBJECTID' });
-        const j = await getJSON(COUNCIL + '?' + q, 22000);
-        if (!Array.isArray(j.features)) throw Error('Incomplete GIS response');
-        all.push(...j.features);
-        if (j.features.length < 1000 && !j.exceededTransferLimit) break;
-        start += j.features.length;
-        if (!j.features.length) throw Error('GIS pagination stalled');
-        if (page === 19) throw Error('GIS pagination limit reached');
-      }
-      if (all.length < 100) throw Error('Incomplete GIS response');
-      // A division that appears in two districts is marked ambiguous (null), not guessed.
-      const mapping = new Map();
-      all.forEach(f => {
-        const a = f.attributes || {};
-        const raw = String(a.Division_Num ?? a.DIVISION_NUM ?? '').replace(/\D/g, '');
-        const d = Number(a.DISTRICT ?? a.district);
-        if (raw.length >= 3 && d >= 1 && d <= 10) {
-          const k = Number(raw.slice(0, -2)) + '-' + Number(raw.slice(-2));
-          mapping.set(k, mapping.has(k) && mapping.get(k) !== d ? null : d);
-        }
-      });
+      // Council_Lookup24 now serves the 10 district polygons (no division ids), so each
+      // division's centroid (Political Divisions GIS) is placed inside a district here.
+      const dq = new URLSearchParams({ where: '1=1', outFields: 'DISTRICT', outSR: '4326', geometryPrecision: '5', maxAllowableOffset: '0.0002', f: 'json' });
+      const vq = new URLSearchParams({ where: '1=1', outFields: 'division_num', returnGeometry: 'false', returnCentroid: 'true', outSR: '4326', resultRecordCount: '2000', f: 'json' });
+      const [districts, divisions] = await Promise.all([getJSON(COUNCIL + '?' + dq, 22000), getJSON(DIVISION + '?' + vq, 22000)]);
+      if (!Array.isArray(districts.features) || districts.features.length !== 10) throw Error('Expected 10 Council districts');
+      if (!Array.isArray(divisions.features) || divisions.features.length < 1000 || divisions.exceededTransferLimit) throw Error('Incomplete division centroids');
+      const mapping = core.councilByDivision(divisions.features, districts.features);
       state.places.forEach(p => { p.council = mapping.get(placeId(p)) || null; });
-      if (state.places.filter(p => p.council !== null).length < 100) throw Error('No usable Council matches');
+      const matched = state.places.filter(p => p.council !== null).length;
+      if (matched < 0.95 * state.places.length) throw Error('Too few Council matches');
       state.councilReady = true;
     } catch (e) {
       console.warn('Council GIS:', e.message);

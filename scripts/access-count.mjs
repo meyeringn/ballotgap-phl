@@ -27,48 +27,6 @@ async function getJSON(url) {
   return r.json();
 }
 
-async function arcgisGeoJSON(base, outFields) {
-  const features = [];
-  for (let offset = 0, page = 0; page < 10; page++) {
-    const q = new URLSearchParams({ where: '1=1', outFields, outSR: '4326', f: 'geojson', resultOffset: String(offset), resultRecordCount: '2000', orderByFields: 'objectid' });
-    const j = await getJSON(`${base}?${q}`);
-    features.push(...(j.features || []));
-    if (!j.features?.length || (!j.exceededTransferLimit && !j.properties?.exceededTransferLimit)) break;
-    offset += j.features.length;
-  }
-  return features;
-}
-
-// Ray-casting point-in-polygon for GeoJSON Polygon / MultiPolygon (holes respected).
-function inRing(x, y, ring) {
-  let inside = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i], [xj, yj] = ring[j];
-    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
-  }
-  return inside;
-}
-function inGeometry(x, y, g) {
-  const polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
-  return polys.some(([outer, ...holes]) => inRing(x, y, outer) && !holes.some(h => inRing(x, y, h)));
-}
-
-// Area-weighted centroid of the largest outer ring; falls back to a vertex
-// average. Used only to place a division inside a Council district.
-function centroid(g) {
-  const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
-  let best = null, bestArea = -1;
-  for (const [ring] of polys) {
-    let a = 0, cx = 0, cy = 0;
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-      const f = ring[j][0] * ring[i][1] - ring[i][0] * ring[j][1];
-      a += f; cx += (ring[j][0] + ring[i][0]) * f; cy += (ring[j][1] + ring[i][1]) * f;
-    }
-    if (Math.abs(a) > bestArea) { bestArea = Math.abs(a); best = a ? [cx / (3 * a), cy / (3 * a)] : ring[0]; }
-  }
-  return best;
-}
-
 const pct = (n, d) => (d ? Math.round((1000 * n) / d) / 10 : 0);
 
 async function main() {
@@ -78,18 +36,14 @@ async function main() {
   const carto = await getJSON(`${CARTO}?${new URLSearchParams({ q: SQL, format: 'json' })}`);
   const { clean: places, dupes, unknown } = core.validateRows(carto.rows);
 
-  // Division -> Council district, by testing each division's centroid against the 2024 district map.
-  const districts = await arcgisGeoJSON(COUNCIL, 'DISTRICT');
-  if (districts.length !== 10) throw Error(`Expected 10 Council districts, got ${districts.length}`);
-  const divisions = await arcgisGeoJSON(DIVISIONS, 'division_num,short_div_num');
-  const councilOf = new Map();
-  for (const f of divisions) {
-    const raw = String(f.properties.division_num || '').replace(/\D/g, '');
-    if (raw.length < 3 || !f.geometry) continue;
-    const [x, y] = centroid(f.geometry);
-    const hits = districts.filter(d => inGeometry(x, y, d.geometry)).map(d => Number(d.properties.DISTRICT));
-    councilOf.set(Number(raw.slice(0, -2)) + '-' + Number(raw.slice(-2)), hits.length === 1 ? hits[0] : null);
-  }
+  // Division -> Council district: each division's centroid inside a 2024 district polygon.
+  // Same queries and the same core.councilByDivision() the app uses, so the page and this report agree.
+  const dq = new URLSearchParams({ where: '1=1', outFields: 'DISTRICT', outSR: '4326', geometryPrecision: '5', maxAllowableOffset: '0.0002', f: 'json' });
+  const vq = new URLSearchParams({ where: '1=1', outFields: 'division_num', returnGeometry: 'false', returnCentroid: 'true', outSR: '4326', resultRecordCount: '2000', f: 'json' });
+  const [districts, divisions] = await Promise.all([getJSON(`${COUNCIL}?${dq}`), getJSON(`${DIVISIONS}?${vq}`)]);
+  if (districts.features?.length !== 10) throw Error(`Expected 10 Council districts, got ${districts.features?.length}`);
+  if (!(divisions.features?.length >= 1000) || divisions.exceededTransferLimit) throw Error('Incomplete division centroids');
+  const councilOf = core.councilByDivision(divisions.features, districts.features);
   places.forEach(p => { p.council = councilOf.get(core.placeId(p)) ?? null; });
   const unmatched = places.filter(p => p.council === null).length;
 
@@ -116,7 +70,7 @@ async function main() {
     codeCounts,
     sites: { approxDistinct: sitesAll, approxDistinctFH: sitesFH, method: 'normalized street address + ZIP' },
     wardsWithNoFH: core.areaSummary(places, 'ward').filter(g => g.full === 0).map(g => g.area),
-    council: { matched: total - unmatched, unmatched, method: 'division centroid inside 2024 Council district polygon' }
+    council: { matched: total - unmatched, unmatched, method: 'division centroid (Political Divisions GIS) inside 2024 Council district polygon (Council_Lookup24)' }
   };
 
   const header = ['area', 'division_records', 'FH', 'not_FH', 'FH_percent', 'F_without_H', 'A', 'B', 'R_or_M', 'N', 'unknown'];
