@@ -1,0 +1,34 @@
+/* count.html only. Uses the tokens in styles.css; adds no new colors. */
+.brand-home { color: #fff; text-decoration: none; }
+.brand-home:hover { text-decoration: underline; text-decoration-color: var(--gold); }
+
+.big-num { font-variant-numeric: tabular-nums lining-nums; background: var(--gold); padding: 0 0.2em; box-shadow: 4px 4px 0 var(--ink); }
+
+.count-metrics { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin: 1.2rem 0 0; }
+.metric-card { background: var(--card); border: var(--border); border-top: 8px solid var(--gold); border-radius: var(--radius); padding: 0.8rem 0.9rem; box-shadow: var(--print-shadow); }
+.metric-num { display: block; font-family: var(--font-sign); font-weight: 800; font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums lining-nums; }
+.metric-label { font-size: 0.98rem; }
+
+.codes-table { max-width: 560px; margin-top: 1rem; }
+.tablewrap td { font-variant-numeric: tabular-nums; }
+tfoot th, tfoot td { font-weight: 800; border-top: 2px solid var(--ink); background: var(--paper-deep); }
+
+/* Decorative bar; the number next to it carries the meaning. */
+.bar { display: inline-block; height: 0.8rem; width: 0; min-width: 2px; margin-right: 0.5rem; vertical-align: middle; background: var(--azure); border: 1px solid var(--ink); }
+
+.steps { padding-left: 1.3rem; max-width: 72ch; }
+.steps li { margin: 0.45rem 0; }
+.downloads { padding-left: 1.3rem; }
+.downloads li { margin: 0.35rem 0; }
+.downloads a { display: inline-block; padding: 0.3rem 0; }
+
+#main:focus { outline: none; }
+
+@media (forced-colors: active) {
+  .bar { background: CanvasText; }
+  .metric-card { border: 2px solid CanvasText; }
+}
+@media print {
+  .site-header, .actions { display: none !important; }
+  .metric-card, .big-num { box-shadow: none; }
+}
