@@ -66,8 +66,22 @@ for (const e of config.elections) {
   (e.milestones || []).forEach(m => { if (m.when?.length !== 2 || m.label?.length !== 2) fail(`Election ${e.date} milestone needs when/label in both languages.`); });
 }
 
-// 7. Language the project has committed to.
-const text = html + js;
+// 7. The Access Count page (count.html) follows the same rules: CSP without inline
+//    scripts or styles, English + Spanish on every string, local files present, same version.
+const count = readFileSync(new URL('../count.html', import.meta.url), 'utf8');
+const countCsp = (count.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1] || '';
+if (!countCsp) fail('count.html: Content-Security-Policy meta tag is missing.');
+if (/'unsafe-inline'/.test(countCsp)) fail("count.html: CSP must not allow 'unsafe-inline'.");
+for (const m of count.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) if (!/\bsrc=/.test(m[1])) fail('count.html: inline <script> found.');
+if (/\sstyle\s*=\s*["']/i.test(count)) fail('count.html: style="" attribute found; the CSP blocks it. Use css/count.css.');
+for (const m of count.matchAll(/<[^>]*\bdata-en="[^"]*"[^>]*>/g)) if (!/\bdata-es="/.test(m[0])) fail(`count.html: data-en without data-es: ${m[0].slice(0, 80)}`);
+for (const m of count.matchAll(/(?:src|href)="((?:js|css|fonts|reports)\/[^"]+)"/g)) {
+  if (!existsSync(new URL(`../${m[1]}`, import.meta.url))) fail(`count.html: missing file ${m[1]}`);
+}
+for (const m of count.matchAll(/data-version>([^<]*)</g)) if (m[1] !== config.version) fail(`count.html data-version says ${m[1]}, config says ${config.version}.`);
+
+// 8. Language the project has committed to.
+const text = html + js + count;
 if (/person(s)? with (a )?disabilit/i.test(text)) fail('Use identity-first language ("Disabled voters"), not "person with a disability".');
 
 if (problems.length) {

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Static page: only local files plus GoatCounter. `npm run check` verifies the CSP. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' https://meyeringn.goatcounter.com; connect-src https://meyeringn.goatcounter.com; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="theme-color" content="#0f4c81">
+<title>Polling Place Access Count, December 2026 | BallotGap PHL</title>
+<meta name="description" content="Only 157 of Philadelphia's 1,703 voting divisions vote at a polling place the City rates fully accessible (FH). A dated, reproducible count by ward and Council district.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://meyeringn.github.io/ballotgap-phl/count.html">
+<meta property="og:title" content="157 of 1,703: Philadelphia's Polling Place Access Count">
+<meta property="og:description" content="How many Philadelphia voting divisions have a polling place the City rates fully accessible? A dated, reproducible count by ward and Council district.">
+<meta property="og:image" content="https://meyeringn.github.io/ballotgap-phl/og-image.png">
+<meta property="og:image:alt" content="Share card for BallotGap PHL, reading: Where do I vote? Can I access it? How do I get there?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/bitter-latin.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/count.css">
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to the count" data-es="Ir al conteo">Skip to the count</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-row"><a class="brand-home" href="./"><span class="brand-mark">BallotGap</span></a><span class="brand-tag">PHL</span><span class="brand-version"><span class="sr-only">version </span><span data-version>5.7</span></span></div>
+      <span class="brand-sub" data-en="Polling Place Access Count · Philadelphia" data-es="Conteo de acceso a centros de votación · Filadelfia">Polling Place Access Count · Philadelphia</span>
+    </div>
+    <button class="lang" id="langBtn" type="button" lang="es">Español</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="intro" aria-labelledby="countTitle">
+  <div class="wrap">
+    <div class="eyebrow" data-en="Polling Place Access Count · December 2026" data-es="Conteo de acceso · diciembre de 2026">Polling Place Access Count · December 2026</div>
+    <h1 id="countTitle"><span class="big-num">157</span> <span data-en="of 1,703" data-es="de 1,703">of 1,703</span></h1>
+    <p class="intro-lede" data-en="Only 157 of Philadelphia's 1,703 voting divisions vote at a polling place the City rates fully accessible (FH): an accessible building and accessible parking." data-es="Solo 157 de las 1,703 divisiones electorales de Filadelfia votan en un centro que la Ciudad califica como totalmente accesible (FH): edificio accesible y estacionamiento accesible.">Only 157 of Philadelphia's 1,703 voting divisions vote at a polling place the City rates fully accessible (FH): an accessible building and accessible parking.</p>
+    <p class="help" data-en="Counted from the City Commissioners' published polling-place data, retrieved December 11, 2026. Not a physical inspection." data-es="Contado a partir de los datos publicados por los Comisionados Electorales, obtenidos el 11 de diciembre de 2026. No es una inspección física.">Counted from the City Commissioners' published polling-place data, retrieved December 11, 2026. Not a physical inspection.</p>
+
+    <h2 class="sr-only" id="keyNumbers" data-en="Key numbers" data-es="Cifras clave">Key numbers</h2>
+    <ul class="count-metrics" aria-labelledby="keyNumbers">
+      <li class="metric-card"><span class="metric-num">9.2%</span> <span class="metric-label" data-en="of divisions vote at an FH polling place" data-es="de las divisiones votan en un centro FH">of divisions vote at an FH polling place</span></li>
+      <li class="metric-card"><span class="metric-num">1,546</span> <span class="metric-label" data-en="divisions where Disabled voters and voters 65+ qualify for an Alternative Ballot" data-es="divisiones donde los votantes Discapacitados y de 65 años o más pueden pedir una Boleta Alternativa">divisions where Disabled voters and voters 65+ qualify for an Alternative Ballot</span></li>
+      <li class="metric-card"><span class="metric-num">41.3%</span> <span class="metric-label" data-en="vote in a fully accessible building (F), with or without accessible parking" data-es="votan en un edificio totalmente accesible (F), con o sin estacionamiento accesible">vote in a fully accessible building (F), with or without accessible parking</span></li>
+      <li class="metric-card"><span class="metric-num">29 / 66</span> <span class="metric-label" data-en="wards have no FH polling place at all" data-es="distritos electorales no tienen ningún centro FH">wards have no FH polling place at all</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="whyTitle">
+  <h2 id="whyTitle" data-en="Why FH is the line that matters" data-es="Por qué FH es la línea que importa">Why FH is the line that matters</h2>
+  <p data-en="The City Commissioners rate every polling place twice: once for the building (F, B, A, R, M or N) and once for parking (H, L, N or G). FH, a fully accessible building with designated accessible parking, is the City's own standard for full access." data-es="Los Comisionados Electorales califican cada centro de votación dos veces: una por el edificio (F, B, A, R, M o N) y otra por el estacionamiento (H, L, N o G). FH, edificio totalmente accesible con estacionamiento accesible designado, es el estándar de acceso total de la propia Ciudad.">The City Commissioners rate every polling place twice: once for the building (F, B, A, R, M or N) and once for parking (H, L, N or G). FH, a fully accessible building with designated accessible parking, is the City's own standard for full access.</p>
+  <p data-en="It is also the line for Alternative Ballots. Disabled voters and voters age 65 or older who are not assigned to an FH polling place can vote with an Alternative Ballot instead." data-es="También es la línea para las Boletas Alternativas. Los votantes Discapacitados y los de 65 años o más que no están asignados a un centro FH pueden votar con una Boleta Alternativa.">It is also the line for Alternative Ballots. Disabled voters and voters age 65 or older who are not assigned to an FH polling place can vote with an Alternative Ballot instead.</p>
+
+  <h3 id="parkingTitle" data-en="Most of the gap is parking" data-es="La mayor parte de la brecha es el estacionamiento">Most of the gap is parking</h3>
+  <p data-en="546 divisions vote in a building rated fully accessible (F) that has no designated accessible parking (H). If every one of those sites added accessible parking, FH coverage would rise from 157 divisions to as many as 703." data-es="546 divisiones votan en un edificio calificado como totalmente accesible (F) que no tiene estacionamiento accesible designado (H). Si todos esos lugares añadieran estacionamiento accesible, la cobertura FH subiría de 157 divisiones a hasta 703.">546 divisions vote in a building rated fully accessible (F) that has no designated accessible parking (H). If every one of those sites added accessible parking, FH coverage would rise from 157 divisions to as many as 703.</p>
+
+  <div class="tablewrap codes-table" tabindex="0" role="region" aria-labelledby="parkingTitle">
+    <table>
+      <caption class="sr-only" data-en="Division records by building rating" data-es="Registros de divisiones por calificación del edificio">Division records by building rating</caption>
+      <thead><tr><th scope="col" data-en="Building rating" data-es="Calificación del edificio">Building rating</th><th scope="col" data-en="Divisions" data-es="Divisiones">Divisions</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" data-en="F with H parking (FH, fully accessible)" data-es="F con estacionamiento H (FH, totalmente accesible)">F with H parking (FH, fully accessible)</th><td>157</td></tr>
+        <tr><th scope="row" data-en="F without H parking" data-es="F sin estacionamiento H">F without H parking</th><td>546</td></tr>
+        <tr><th scope="row" data-en="M or R (accessibility modified, or ramp)" data-es="M o R (accesibilidad modificada o rampa)">M or R (accessibility modified, or ramp)</th><td>784</td></tr>
+        <tr><th scope="row" data-en="A (alternate entrance)" data-es="A (entrada alternativa)">A (alternate entrance)</th><td>165</td></tr>
+        <tr><th scope="row" data-en="B (substantially accessible)" data-es="B (sustancialmente accesible)">B (substantially accessible)</th><td>51</td></tr>
+        <tr><th scope="row" data-en="N (not accessible)" data-es="N (no accesible)">N (not accessible)</th><td>0</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="councilTitle">
+  <h2 id="councilTitle" data-en="By Council district" data-es="Por distrito del Concejo">By Council district</h2>
+  <p data-en="District 1 has no FH polling place in any of its 162 divisions. District 10 has the highest share, at 18.2%." data-es="El Distrito 1 no tiene ningún centro FH en ninguna de sus 162 divisiones. El Distrito 10 tiene el porcentaje más alto, 18.2 %.">District 1 has no FH polling place in any of its 162 divisions. District 10 has the highest share, at 18.2%.</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-labelledby="councilTitle">
+    <table class="district-table">
+      <caption class="sr-only" data-en="FH polling places by Philadelphia City Council district" data-es="Centros FH por distrito del Concejo Municipal de Filadelfia">FH polling places by Philadelphia City Council district</caption>
+      <thead>
+        <tr>
+          <th scope="col" data-en="District" data-es="Distrito">District</th>
+          <th scope="col" data-en="Divisions" data-es="Divisiones">Divisions</th>
+          <th scope="col" data-en="FH" data-es="FH">FH</th>
+          <th scope="col" data-en="FH share" data-es="Porcentaje FH">FH share</th>
+          <th scope="col" data-en="Building F (any parking)" data-es="Edificio F (cualquier estacionamiento)">Building F (any parking)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>162</td><td>0</td><td><span class="bar" data-pct="0" aria-hidden="true"></span>0.0%</td><td>67</td></tr>
+        <tr><th scope="row">2</th><td>178</td><td>7</td><td><span class="bar" data-pct="3.9" aria-hidden="true"></span>3.9%</td><td>72</td></tr>
+        <tr><th scope="row">3</th><td>173</td><td>15</td><td><span class="bar" data-pct="8.7" aria-hidden="true"></span>8.7%</td><td>87</td></tr>
+        <tr><th scope="row">4</th><td>167</td><td>16</td><td><span class="bar" data-pct="9.6" aria-hidden="true"></span>9.6%</td><td>67</td></tr>
+        <tr><th scope="row">5</th><td>197</td><td>17</td><td><span class="bar" data-pct="8.6" aria-hidden="true"></span>8.6%</td><td>91</td></tr>
+        <tr><th scope="row">6</th><td>160</td><td>27</td><td><span class="bar" data-pct="16.9" aria-hidden="true"></span>16.9%</td><td>94</td></tr>
+        <tr><th scope="row">7</th><td>162</td><td>12</td><td><span class="bar" data-pct="7.4" aria-hidden="true"></span>7.4%</td><td>42</td></tr>
+        <tr><th scope="row">8</th><td>187</td><td>19</td><td><span class="bar" data-pct="10.2" aria-hidden="true"></span>10.2%</td><td>62</td></tr>
+        <tr><th scope="row">9</th><td>163</td><td>16</td><td><span class="bar" data-pct="9.8" aria-hidden="true"></span>9.8%</td><td>62</td></tr>
+        <tr><th scope="row">10</th><td>154</td><td>28</td><td><span class="bar" data-pct="18.2" aria-hidden="true"></span>18.2%</td><td>59</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><th scope="row" data-en="Citywide" data-es="Toda la ciudad">Citywide</th><td>1,703</td><td>157</td><td>9.2%</td><td>703</td></tr>
+      </tfoot>
+    </table>
+  </div>
+  <p class="help" data-en="Each division is placed in the 2024 Council district that contains its center. Ward-level numbers are in the downloads below." data-es="Cada división se asigna al distrito del Concejo de 2024 que contiene su centro. Los números por distrito electoral están en las descargas de abajo.">Each division is placed in the 2024 Council district that contains its center. Ward-level numbers are in the downloads below.</p>
+</section>
+
+<section class="wrap section" aria-labelledby="voterTitle">
+  <h2 id="voterTitle" data-en="If your polling place isn't FH" data-es="Si tu centro de votación no es FH">If your polling place isn't FH</h2>
+  <ul class="steps">
+    <li data-en="Disabled voters and voters 65+ can ask for an Alternative Ballot. The County Board of Elections must receive your application no later than 7 days before the election." data-es="Los votantes Discapacitados y de 65 años o más pueden pedir una Boleta Alternativa. La Junta Electoral del Condado debe recibir tu solicitud a más tardar 7 días antes de la elección.">Disabled voters and voters 65+ can ask for an Alternative Ballot. The County Board of Elections must receive your application no later than 7 days before the election.</li>
+    <li data-en="Ask for an application in Room 142 at City Hall, or call 215-686-VOTE (TTY through the Hamilton Relay System)." data-es="Pide una solicitud en la Sala 142 del Ayuntamiento o llama al 215-686-VOTE (TTY por el sistema Hamilton Relay).">Ask for an application in Room 142 at City Hall, or call 215-686-VOTE (TTY through the Hamilton Relay System).</li>
+    <li data-en="Missed the deadline? Disabled voters can apply for an Emergency Alternative Ballot and vote in person in Room 142 until polls close on Election Day." data-es="¿Se te pasó el plazo? Los votantes Discapacitados pueden pedir una Boleta Alternativa de Emergencia y votar en persona en la Sala 142 hasta que cierren las urnas el Día de las Elecciones.">Missed the deadline? Disabled voters can apply for an Emergency Alternative Ballot and vote in person in Room 142 until polls close on Election Day.</li>
+  </ul>
+  <div class="actions">
+    <a class="primary" href="./" data-en="Check your polling place in BallotGap" data-es="Revisa tu centro en BallotGap">Check your polling place in BallotGap</a>
+    <a class="secondary" href="https://vote.phila.gov/voting/voting-at-the-polls/polling-place-accessibility/" rel="noopener noreferrer" target="_blank" data-en="Official rules: vote.phila.gov" data-es="Reglas oficiales: vote.phila.gov">Official rules: vote.phila.gov</a>
+    <a class="secondary" href="https://atlas.phila.gov/voting" rel="noopener noreferrer" target="_blank" data-en="Confirm your assignment in Atlas" data-es="Confirma tu asignación en Atlas">Confirm your assignment in Atlas</a>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="whyCountTitle">
+  <h2 id="whyCountTitle" data-en="Why this count exists" data-es="Por qué existe este conteo">Why this count exists</h2>
+  <p data-en="The City publishes a rating for every division but not the totals. Grading Philly: The CRPD Turns 20, a December 2026 community report from the United Nations Association of Greater Philadelphia, recommends that the City Commissioners publish a yearly count of polling places by accessibility rating. Until that happens, this page is a public baseline that anyone can check and rerun." data-es="La Ciudad publica una calificación para cada división, pero no los totales. Grading Philly: The CRPD Turns 20, un informe comunitario de diciembre de 2026 de la Asociación de las Naciones Unidas del Gran Filadelfia, recomienda que los Comisionados Electorales publiquen cada año un conteo de centros de votación por calificación de accesibilidad. Mientras tanto, esta página es una línea de base pública que cualquiera puede revisar y repetir.">The City publishes a rating for every division but not the totals. Grading Philly: The CRPD Turns 20, a December 2026 community report from the United Nations Association of Greater Philadelphia, recommends that the City Commissioners publish a yearly count of polling places by accessibility rating. Until that happens, this page is a public baseline that anyone can check and rerun.</p>
+</section>
+
+<section class="wrap section" aria-labelledby="methodTitle">
+  <h2 id="methodTitle" data-en="What this count is, and isn't" data-es="Qué es este conteo y qué no es">What this count is, and isn't</h2>
+  <ul class="steps">
+    <li data-en="It counts division records in the City Commissioners' polling_places dataset on OpenDataPhilly. Several divisions often share one building: about 683 distinct buildings in all, about 65 of them FH." data-es="Cuenta registros de divisiones en el conjunto polling_places de los Comisionados Electorales en OpenDataPhilly. Varias divisiones suelen compartir un edificio: unos 683 edificios distintos en total, unos 65 de ellos FH.">It counts division records in the City Commissioners' polling_places dataset on OpenDataPhilly. Several divisions often share one building: about 683 distinct buildings in all, about 65 of them FH.</li>
+    <li data-en="It describes published ratings, not an inspection. An FH rating does not promise a barrier-free trip, and a lower rating does not mean a voter cannot get in." data-es="Describe calificaciones publicadas, no una inspección. Una calificación FH no garantiza un viaje sin barreras, y una calificación más baja no significa que un votante no pueda entrar.">It describes published ratings, not an inspection. An FH rating does not promise a barrier-free trip, and a lower rating does not mean a voter cannot get in.</li>
+    <li data-en="It makes no claim about how many voters are affected. Polling places can change before any election." data-es="No afirma cuántos votantes están afectados. Los centros de votación pueden cambiar antes de cualquier elección.">It makes no claim about how many voters are affected. Polling places can change before any election.</li>
+    <li data-en="It is independent and nonpartisan. The script and every number are public, so anyone can check the work." data-es="Es independiente y no partidista. El script y cada número son públicos, así que cualquiera puede revisar el trabajo.">It is independent and nonpartisan. The script and every number are public, so anyone can check the work.</li>
+  </ul>
+  <h3 data-en="Download the data (CSV and JSON)" data-es="Descarga los datos (CSV y JSON)">Download the data (CSV and JSON)</h3>
+  <ul class="downloads">
+    <li><a href="reports/2026-12/by-council-district.csv" data-en="By Council district (CSV)" data-es="Por distrito del Concejo (CSV)">By Council district (CSV)</a></li>
+    <li><a href="reports/2026-12/by-ward.csv" data-en="By ward (CSV)" data-es="Por distrito electoral (CSV)">By ward (CSV)</a></li>
+    <li><a href="reports/2026-12/divisions.csv" data-en="Every division (CSV)" data-es="Cada división (CSV)">Every division (CSV)</a></li>
+    <li><a href="reports/2026-12/summary.json" data-en="Summary (JSON)" data-es="Resumen (JSON)">Summary (JSON)</a></li>
+    <li><a href="https://github.com/meyeringn/ballotgap-phl/blob/main/scripts/access-count.mjs" rel="noopener noreferrer" target="_blank" data-en="The script that made them" data-es="El script que los generó">The script that made them</a></li>
+  </ul>
+  <p class="help" data-en="Data: City Commissioners via OpenDataPhilly; Philadelphia Political Divisions GIS; Council_Lookup24 GIS. Licensed CC BY 4.0; code MIT." data-es="Datos: Comisionados Electorales vía OpenDataPhilly; GIS de Divisiones Políticas de Filadelfia; GIS Council_Lookup24. Licencia CC BY 4.0; código MIT.">Data: City Commissioners via OpenDataPhilly; Philadelphia Political Divisions GIS; Council_Lookup24 GIS. Licensed CC BY 4.0; code MIT.</p>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span class="brand-mark">BallotGap PHL</span> <span data-version>5.7</span> · <span data-en="Independent, nonpartisan, open-source civic information. Always confirm with election officials." data-es="Información cívica independiente, no partidista y de código abierto. Confirma siempre con las autoridades electorales.">Independent, nonpartisan, open-source civic information. Always confirm with election officials.</span></p>
+    <p><a href="./" data-en="BallotGap map and lookup" data-es="Mapa y búsqueda de BallotGap">BallotGap map and lookup</a> · <a href="https://github.com/meyeringn/ballotgap-phl/blob/main/ACCESSIBILITY.md" rel="noopener noreferrer" target="_blank" data-en="Accessibility statement" data-es="Declaración de accesibilidad">Accessibility statement</a> · <a href="https://github.com/meyeringn/ballotgap-phl" rel="noopener noreferrer" target="_blank" data-en="Source code" data-es="Código fuente">Source code</a></p>
+    <p data-en="Built in Philadelphia by Nico Meyering, a Disabled civic technologist." data-es="Creado en Filadelfia por Nico Meyering, tecnólogo cívico Discapacitado.">Built in Philadelphia by Nico Meyering, a Disabled civic technologist.</p>
+  </div>
+</footer>
+
+<script src="js/count.js"></script>
+<!-- Anonymous visit counting (GoatCounter): no cookies, page path only -->
+<script data-goatcounter="https://meyeringn.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
