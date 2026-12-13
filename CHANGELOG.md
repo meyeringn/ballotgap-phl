@@ -4,6 +4,7 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+- v5.8: Fix the Council district comparison, which had silently fallen back to wards. The Council_Lookup24 layer now serves district polygons instead of division intersections, so the app places each division's centroid inside a district (`core.councilByDivision`, with unit and browser tests). The Access Count script uses the same function.
 - v5.7: Polling Place Access Count page (`count.html`, EN/ES) with a dated, reproducible count of FH polling places by ward and Council district (`scripts/access-count.mjs`, `reports/2026-12/`). Static checks and the accessibility check now cover the new page.
 - Pin every GitHub Action to an exact commit, add an OpenSSF Scorecard check, a standard row of README badges, and this changelog.
 

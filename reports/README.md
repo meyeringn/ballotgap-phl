@@ -15,7 +15,7 @@ Each folder here (`reports/<YYYY-MM>/`) is a dated snapshot made by `node script
 
 1. Fetch every row of the City Commissioners' `polling_places` dataset (OpenDataPhilly, `phl.carto.com`).
 2. Validate and classify with the app's own `js/core.js`. **FH** means building code `F` **and** parking code `H`. `F` alone is counted separately.
-3. Place each division in a Council district: the centroid of its Political Divisions GIS polygon is tested against the 2024 `Council_Lookup24` district polygons. In the December 2026 run all 1,703 divisions matched exactly one district. (For 64 divisions the polling place itself sits across a district line; the count follows where the voters live, not the building.)
+3. Place each division in a Council district: the centroid of its Political Divisions GIS polygon (as ArcGIS returns it) is tested against the 2024 `Council_Lookup24` district polygons with `core.councilByDivision`, the same function the app's Council comparison uses. In the December 2026 run all 1,703 divisions matched exactly one district. (For 64 divisions the polling place itself sits across a district line; the count follows where the voters live, not the building.)
 4. Distinct buildings are estimated from normalized street address + ZIP.
 
 ## Alternative Ballot rule

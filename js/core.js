@@ -182,6 +182,42 @@
     return { mode: 'none' };
   }
 
+  /**
+   * Even-odd point-in-polygon test for an Esri JSON polygon (`rings`). Holes are
+   * just more rings, so even-odd handles them without knowing ring direction.
+   */
+  function inRings(x, y, rings) {
+    let inside = false;
+    for (const ring of rings || []) {
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i], [xj, yj] = ring[j];
+        if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+      }
+    }
+    return inside;
+  }
+
+  /**
+   * Map each division to a Council district by testing the division's centroid
+   * against the district polygons. Returns Map("ward-division" -> district number,
+   * or null when the centroid falls in no district or in more than one).
+   * divisions: Esri features with attributes.division_num ("1303" = ward 13, div 3) and centroid {x, y}.
+   * districts: Esri polygon features with attributes.DISTRICT and geometry.rings.
+   */
+  function councilByDivision(divisions, districts) {
+    const polys = (districts || []).map(f => ({ d: Number(f.attributes && (f.attributes.DISTRICT ?? f.attributes.district)), rings: f.geometry && f.geometry.rings }))
+      .filter(p => p.d >= 1 && p.d <= 10 && Array.isArray(p.rings));
+    const out = new Map();
+    for (const f of divisions || []) {
+      const raw = String((f.attributes || {}).division_num ?? (f.attributes || {}).Division_Num ?? '').replace(/\D/g, '');
+      const c = f.centroid;
+      if (raw.length < 3 || !c || !Number.isFinite(c.x) || !Number.isFinite(c.y)) continue;
+      const hits = polys.filter(p => inRings(c.x, c.y, p.rings)).map(p => p.d);
+      out.set(Number(raw.slice(0, -2)) + '-' + Number(raw.slice(-2)), hits.length === 1 ? hits[0] : null);
+    }
+    return out;
+  }
+
   /** Read "#p=5-1&lang=es" style hashes. Only place ids and language, never addresses. */
   function parseHash(hash) {
     const p = String(hash).match(/(?:^#|&)p=(\d{1,2}-\d{1,2})(?:&|$)/);
@@ -192,6 +228,6 @@
   return {
     safeCoord, inSearchArea, normalize, placeId, classify, validateRows, distanceMiles,
     pickGeocode, parseDivision, areaSummary, lowestWards, siteKey, countSites,
-    csvCell, toCSV, electionState, parseHash
+    csvCell, toCSV, electionState, parseHash, inRings, councilByDivision
   };
 });

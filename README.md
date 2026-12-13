@@ -1,4 +1,4 @@
-# BallotGap PHL 5.7
+# BallotGap PHL 5.8
 
 [![Tests](https://github.com/meyeringn/ballotgap-phl/actions/workflows/ci.yml/badge.svg)](https://github.com/meyeringn/ballotgap-phl/actions/workflows/ci.yml) [![Accessibility check](https://github.com/meyeringn/ballotgap-phl/actions/workflows/accessibility.yml/badge.svg)](https://github.com/meyeringn/ballotgap-phl/actions/workflows/accessibility.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/meyeringn/ballotgap-phl/badge)](https://scorecard.dev/viewer/?uri=github.com/meyeringn/ballotgap-phl) [![License](https://img.shields.io/github/license/meyeringn/ballotgap-phl)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/meyeringn/ballotgap-phl?label=release)](https://github.com/meyeringn/ballotgap-phl/releases/latest)
 
@@ -38,7 +38,7 @@ Disabled voters should not need to interpret GIS tables to find basic accessibil
 - Prominent links to the official Philadelphia Atlas voter lookup.
 - Separate building and parking descriptions, including F, A, B, R, M, N and H, L, N, G codes.
 - Ward filter, code filter, citywide counts, ward comparison, and downloadable ward CSV.
-- Optional Council district comparison using official GIS intersections, only when the response passes minimum validation.
+- Optional Council district comparison: each division's centroid (Political Divisions GIS) is placed inside the official 2024 Council district polygons. It shows only when at least 95% of division records match.
 - Transparent Planning Priorities view, sorting by FH share, not a made-up composite risk score.
 - On-demand nearby bus/trolley stop discovery from OpenStreetMap, with straight-line distances.
 - Links to SEPTA's official trip planner, service alerts and accessibility information.
@@ -64,7 +64,7 @@ Use the comparison table to view ward-level counts, including unknown data. Sort
 - [City Commissioners' published accessibility explanation](https://vote.phila.gov/voting/voting-at-the-polls/polling-place-accessibility/).
 - [2026 polling-place list and code legend](https://vote.phila.gov/news/2026/04/29/2026-primary-election-polling-place-list/). The public page describes 1,703 division records at its publication date. **Do not assume this count is current.**
 - [Philadelphia Political Divisions GIS](https://services.arcgis.com/fLeGjb7u4uXqeF9q/ArcGIS/rest/services/Political_Divisions/FeatureServer/0) for geographic division lookup.
-- [Philadelphia Council Lookup 2024 GIS](https://services2.arcgis.com/1OML3Q9DZatjcY7Q/ArcGIS/rest/services/Council_Lookup24/FeatureServer/1) for optional district grouping. The integration requires browser/live service validation before public reliance.
+- [Philadelphia Council Lookup 2024 GIS](https://services2.arcgis.com/1OML3Q9DZatjcY7Q/ArcGIS/rest/services/Council_Lookup24/FeatureServer/1): the 10 district polygons, for optional district grouping. Divisions are assigned by centroid in the browser (`core.councilByDivision`); the December 2026 check matched all 1,703 divisions, identical to the Access Count report.
 
 **Source review:** October 7, 2026. Dataset retrieval happens at page load but freshness is controlled by source maintainers. The app displays its local retrieval time, not an authoritative source modification timestamp. A polling place may change before Election Day.
 

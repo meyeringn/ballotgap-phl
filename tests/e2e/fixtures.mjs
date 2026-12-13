@@ -43,3 +43,19 @@ export const leafletStub = `(() => {
     divIcon: o => o,
   };
 })();`;
+
+// Ten side-by-side "Council districts" over the fake places, and one centroid per
+// fake division (its polling-place coordinates), in the Esri JSON shape the app reads.
+export function councilDistricts() {
+  return { features: Array.from({ length: 10 }, (_, i) => {
+    const x0 = -75.2013 + i * 0.01, x1 = i === 9 ? -75.05 : x0 + 0.01;
+    return { attributes: { DISTRICT: String(i + 1) }, geometry: { rings: [[[x0, 39.8], [x1, 39.8], [x1, 40.2], [x0, 40.2], [x0, 39.8]]] } };
+  }) };
+}
+
+export function divisionCentroids() {
+  return { features: cartoRows().map(r => ({
+    attributes: { division_num: String(r.ward * 100 + r.division) },
+    centroid: { x: r.lng, y: r.lat },
+  })) };
+}
