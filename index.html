@@ -7,7 +7,7 @@
 <!-- Every outside host must be listed here. Adding a service? Update this AND the Privacy section of README.md. `npm run check` verifies it. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://unpkg.com https://gc.zgo.at; style-src 'self' https://unpkg.com 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://meyeringn.goatcounter.com; connect-src https://phl.carto.com https://services.arcgis.com https://services2.arcgis.com https://nominatim.openstreetmap.org https://overpass.kumi.systems https://meyeringn.goatcounter.com; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="theme-color" content="#0f4c81">
-<title>BallotGap PHL 5.6 | Accessible voting in Philadelphia</title>
+<title>BallotGap PHL 5.7 | Accessible voting in Philadelphia</title>
 <meta name="description" content="Explore Philadelphia polling place accessibility, compare wards, and prepare an accessible voting plan with official verification links.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://meyeringn.github.io/ballotgap-phl/">
@@ -28,7 +28,7 @@
 <header class="site-header">
   <div class="wrap">
     <div class="brand">
-      <div class="brand-row"><span class="brand-mark">BallotGap</span><span class="brand-tag">PHL</span><span class="brand-version"><span class="sr-only">version </span><span data-version>5.6</span></span></div>
+      <div class="brand-row"><span class="brand-mark">BallotGap</span><span class="brand-tag">PHL</span><span class="brand-version"><span class="sr-only">version </span><span data-version>5.7</span></span></div>
       <span class="brand-sub" data-en="Polling place accessibility · Philadelphia" data-es="Accesibilidad de centros de votación · Filadelfia">Polling place accessibility · Philadelphia</span>
     </div>
     <button class="lang" id="langBtn" type="button" lang="es">Español</button>
@@ -46,6 +46,7 @@
         <li><a href="#research" data-en="Research" data-es="Investigación">Research</a></li>
         <li><a href="#voting-rights" data-en="Voting rights" data-es="Derechos electorales">Voting rights</a></li>
         <li><a href="#about" data-en="About &amp; methods" data-es="Acerca y metodología">About &amp; methods</a></li>
+        <li><a href="count.html" data-en="Access Count 2026" data-es="Conteo de acceso 2026">Access Count 2026</a></li>
       </ul>
     </nav>
     <h1 data-i="headline">Where do I vote? Can I access it? How do I get there?</h1>
@@ -317,9 +318,9 @@
 
 <footer>
   <div class="wrap">
-    <p><span class="brand-mark">BallotGap PHL</span> <span data-version>5.6</span> · <span data-en="Independent, nonpartisan, open-source civic information." data-es="Información cívica independiente, no partidista y de código abierto.">Independent, nonpartisan, open-source civic information.</span> <span data-i="footerText">Data is requested at page load; no guarantee of real-time updates. Always confirm with election officials.</span></p>
+    <p><span class="brand-mark">BallotGap PHL</span> <span data-version>5.7</span> · <span data-en="Independent, nonpartisan, open-source civic information." data-es="Información cívica independiente, no partidista y de código abierto.">Independent, nonpartisan, open-source civic information.</span> <span data-i="footerText">Data is requested at page load; no guarantee of real-time updates. Always confirm with election officials.</span></p>
     <p id="dataVerified">Data last verified: November 2026</p>
-    <p><a href="https://opendataphilly.org/datasets/polling-places/" rel="noopener noreferrer" target="_blank" data-en="Polling place data" data-es="Datos de centros de votación">Polling place data</a> · <a href="https://vote.phila.gov" rel="noopener noreferrer" target="_blank" data-en="City Commissioners" data-es="Comisionados Electorales">City Commissioners</a> · <a href="https://www.septa.org" rel="noopener noreferrer" target="_blank">SEPTA</a> · <a data-i="a11yStatement" href="https://github.com/meyeringn/ballotgap-phl/blob/main/ACCESSIBILITY.md" rel="noopener noreferrer" target="_blank">Accessibility statement</a> · <a href="https://github.com/meyeringn/ballotgap-phl" rel="noopener noreferrer" target="_blank" data-en="Source code" data-es="Código fuente">Source code</a></p>
+    <p><a href="https://opendataphilly.org/datasets/polling-places/" rel="noopener noreferrer" target="_blank" data-en="Polling place data" data-es="Datos de centros de votación">Polling place data</a> · <a href="https://vote.phila.gov" rel="noopener noreferrer" target="_blank" data-en="City Commissioners" data-es="Comisionados Electorales">City Commissioners</a> · <a href="https://www.septa.org" rel="noopener noreferrer" target="_blank">SEPTA</a> · <a data-i="a11yStatement" href="https://github.com/meyeringn/ballotgap-phl/blob/main/ACCESSIBILITY.md" rel="noopener noreferrer" target="_blank">Accessibility statement</a> · <a href="count.html" data-en="Polling Place Access Count" data-es="Conteo de acceso a centros">Polling Place Access Count</a> · <a href="https://github.com/meyeringn/ballotgap-phl" rel="noopener noreferrer" target="_blank" data-en="Source code" data-es="Código fuente">Source code</a></p>
     <p data-en="Built in Philadelphia by Nico Meyering, a Disabled civic technologist." data-es="Creado en Filadelfia por Nico Meyering, tecnólogo cívico Discapacitado.">Built in Philadelphia by Nico Meyering, a Disabled civic technologist.</p>
   </div>
 </footer>

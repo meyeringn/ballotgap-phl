@@ -1,0 +1,89 @@
+{
+  "title": "Polling Place Access Count, Philadelphia",
+  "retrieved": "2026-12-12T01:41:46.500Z",
+  "source": "City Commissioners polling_places dataset (OpenDataPhilly / phl.carto.com), Political Divisions GIS, Council_Lookup24 GIS",
+  "unit": "division records (one per ward-division; several divisions can share a building)",
+  "divisions": 1703,
+  "duplicatesRemoved": 0,
+  "unknownCodes": 0,
+  "fh": {
+    "divisions": 157,
+    "percent": 9.2
+  },
+  "notFH": {
+    "divisions": 1546,
+    "percent": 90.8,
+    "note": "Disabled voters and voters 65+ assigned to a non-FH polling place qualify for an Alternative Ballot (vote.phila.gov)."
+  },
+  "buildingF": {
+    "divisions": 703,
+    "percent": 41.3,
+    "note": "Building code F, with or without H parking."
+  },
+  "classes": {
+    "full": 157,
+    "building_F_without_H": 546,
+    "alternate_A": 165,
+    "substantial_B": 51,
+    "modified_R_or_M": 784,
+    "barrier_N": 0,
+    "unknown": 0
+  },
+  "codeCounts": {
+    "FL": 298,
+    "FN": 248,
+    "MN": 276,
+    "ML": 386,
+    "AN": 59,
+    "AH": 15,
+    "RL": 33,
+    "BN": 29,
+    "FH": 157,
+    "RN": 36,
+    "MH": 50,
+    "BL": 22,
+    "AL": 91,
+    "RH": 3
+  },
+  "sites": {
+    "approxDistinct": 683,
+    "approxDistinctFH": 65,
+    "method": "normalized street address + ZIP"
+  },
+  "wardsWithNoFH": [
+    1,
+    2,
+    4,
+    5,
+    10,
+    11,
+    12,
+    15,
+    16,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    31,
+    32,
+    33,
+    36,
+    39,
+    41,
+    43,
+    45,
+    46,
+    48,
+    51,
+    53,
+    55,
+    62
+  ],
+  "council": {
+    "matched": 1703,
+    "unmatched": 0,
+    "method": "division centroid inside 2024 Council district polygon"
+  }
+}

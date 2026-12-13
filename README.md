@@ -1,4 +1,4 @@
-# BallotGap PHL 5.6
+# BallotGap PHL 5.7
 
 [![Tests](https://github.com/meyeringn/ballotgap-phl/actions/workflows/ci.yml/badge.svg)](https://github.com/meyeringn/ballotgap-phl/actions/workflows/ci.yml) [![Accessibility check](https://github.com/meyeringn/ballotgap-phl/actions/workflows/accessibility.yml/badge.svg)](https://github.com/meyeringn/ballotgap-phl/actions/workflows/accessibility.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/meyeringn/ballotgap-phl/badge)](https://scorecard.dev/viewer/?uri=github.com/meyeringn/ballotgap-phl) [![License](https://img.shields.io/github/license/meyeringn/ballotgap-phl)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/meyeringn/ballotgap-phl?label=release)](https://github.com/meyeringn/ballotgap-phl/releases/latest)
 
@@ -9,6 +9,18 @@
 BallotGap PHL is an independent, nonpartisan civic technology application for Philadelphia voters and election administrators. It translates published polling-place accessibility classifications into plain language and helps identify areas for further investigation. It is not an official election service.
 
 **Data last verified:** November 2026
+
+## Polling Place Access Count (December 2026)
+
+**[Read the count](https://meyeringn.github.io/ballotgap-phl/count.html)** · English and Spanish
+
+Only **157 of Philadelphia's 1,703 voting divisions (9.2%)** vote at a polling place the City Commissioners rate fully accessible (**FH**: building F plus accessible parking H). FH is also the line for Alternative Ballots, so Disabled voters and voters 65+ in the other **1,546 divisions** qualify for one. 29 of 66 wards, and all 162 divisions in Council District 1, have no FH polling place. Most of the gap is parking: 546 divisions vote in an F building with no designated accessible parking.
+
+The City publishes a rating for each division but not the totals. *Grading Philly: The CRPD Turns 20* (United Nations Association of Greater Philadelphia, December 2026) recommends a yearly public count. This is a reproducible baseline until one exists.
+
+- Data: [`reports/2026-12/`](reports/2026-12/) (by Council district, by ward, every division, summary JSON). CC BY 4.0.
+- Rerun: `node scripts/access-count.mjs` (writes `reports/<YYYY-MM>/`; needs network access, no dependencies). It reuses `js/core.js`, so the count and the map always agree on what FH means.
+- Method and limits: [`reports/README.md`](reports/README.md).
 
 ## Why it exists
 
@@ -110,6 +122,11 @@ js/config.js        version, election dates, data-verified date (edit this for r
 js/i18n.js          English and Spanish interface strings, code legends
 js/core.js          pure logic (validation, geocode and division matching, counts, CSV, election state)
 js/app.js           page behavior: data loading, map, list, lookup, exports
+count.html          Polling Place Access Count (static; numbers from reports/)
+js/count.js         count page language toggle
+css/count.css       count page styles
+scripts/access-count.mjs  regenerates reports/<YYYY-MM>/ from live City data
+reports/            dated count snapshots (CSV + JSON)
 tests/              unit tests (node:test) and an offline browser smoke test
 scripts/check.mjs   static checks: CSP covers every host, EN/ES parity, version labels
 ```
