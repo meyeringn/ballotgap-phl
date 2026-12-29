@@ -6,7 +6,7 @@
   const BallotGap = (root.BallotGap = root.BallotGap || {});
 
   BallotGap.config = {
-    version: '5.7',
+    version: '5.8',
 
     // Shown in the footer. Update after re-checking the sources listed in README.md.
     dataVerified: ['Data last verified: November 2026', 'Datos verificados por última vez: noviembre de 2026'],
@@ -30,6 +30,19 @@
           { when: ['Oct 27, 5 PM', '27 de oct., 5 p. m.'], label: ['Mail-ballot application received', 'Fecha límite de recepción de solicitudes de voto por correo'] },
           { when: ['Nov 3, 7 AM–8 PM', '3 de nov., 7 a. m.–8 p. m.'], label: ['Polls open', 'Centros de votación abiertos'] },
           { when: ['Nov 3, 8 PM', '3 de nov., 8 p. m.'], label: ['Mail ballot received by election office', 'Boleta por correo recibida por la oficina electoral'] }
+        ]
+      },
+      {
+        name: ['2027 Municipal Primary', 'Elección primaria municipal de 2027'],
+        date: '2027-05-18',      // pa.gov 2027 election calendar, checked 2026-12-28
+        utcOffset: '-04:00',
+        pollsOpen: '07:00',
+        pollsClose: '20:00',
+        milestones: [
+          { when: ['May 3', '3 de mayo'], label: ['Register, or change your party', 'Inscribirse o cambiar de partido'] },
+          { when: ['May 11, 5 PM', '11 de mayo, 5 p. m.'], label: ['Mail-ballot application received', 'Fecha límite de recepción de solicitudes de voto por correo'] },
+          { when: ['May 18, 7 AM–8 PM', '18 de mayo, 7 a. m.–8 p. m.'], label: ['Polls open', 'Centros de votación abiertos'] },
+          { when: ['May 18, 8 PM', '18 de mayo, 8 p. m.'], label: ['Mail ballot received by election office', 'Boleta por correo recibida por la oficina electoral'] }
         ]
       }
     ]
