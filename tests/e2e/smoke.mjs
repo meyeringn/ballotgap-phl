@@ -103,8 +103,11 @@ await check('Spanish toggle translates the page and sets lang', async () => {
   assert.equal(await page.getAttribute('html', 'lang'), 'en');
 });
 await check('election panel never shows a past election as upcoming', async () => {
-  const t = await page.textContent('#electionCountdown');
-  assert.doesNotMatch(t, /days? until Election Day/);
+  const countdown = await page.textContent('#electionCountdown');
+  if (!/days? until Election Day/.test(countdown)) return; // between elections, or Election Day itself
+  const shown = new Date((await page.textContent('#electionTitle')).replace('Election Day: ', ''));
+  const today = new Date(new Date().toLocaleDateString('en-US', { timeZone: 'America/New_York' }));
+  assert.ok(shown > today, `the panel counts down to a past date: ${shown.toDateString()}`);
 });
 await check('barrier note uses an on-page message, not a pop-up', async () => {
   let dialog = false;
